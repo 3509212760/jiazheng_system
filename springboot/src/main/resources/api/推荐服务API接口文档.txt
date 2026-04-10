@@ -1,0 +1,124 @@
+家政服务系统 - 推荐服务API接口文档
+
+1. 基于用户的推荐服务
+URL: /recommend/user-based/{userId}
+Method: GET
+权限: 登录用户
+请求参数:
+    userId: Long        // 目标用户ID(路径参数,必填)
+    limit: Integer      // 推荐数量限制(查询参数,可选,默认5)
+响应结果:
+{
+    "code": "200",
+    "msg": "success",
+    "data": [
+        {
+            "id": 1,
+            "categoryId": 1,
+            "title": "日常保洁",
+            "description": "string",
+            "price": 100.00,
+            "status": 1,
+            "createTime": "2024-01-01 00:00:00",
+            "updateTime": "2024-01-01 00:00:00",
+            "category": {
+                "id": 1,
+                "categoryName": "保洁服务"
+                // ... 其他类别信息
+            }
+        }
+        // ... 更多推荐服务
+    ]
+}
+
+2. 基于服务的推荐服务
+URL: /recommend/item-based/{serviceId}
+Method: GET
+权限: 所有用户
+请求参数:
+    serviceId: Long     // 目标服务ID(路径参数,必填)
+    limit: Integer      // 推荐数量限制(查询参数,可选,默认5)
+响应结果:
+{
+    "code": "200",
+    "msg": "success",
+    "data": [
+        {
+            "id": 2,
+            "categoryId": 1,
+            "title": "深度保洁",
+            "description": "string",
+            "price": 150.00,
+            "status": 1,
+            "createTime": "2024-01-01 00:00:00",
+            "updateTime": "2024-01-01 00:00:00",
+            "category": {
+                "id": 1,
+                "categoryName": "保洁服务"
+                // ... 其他类别信息
+            }
+        }
+        // ... 更多推荐服务
+    ]
+}
+
+3. 基于内容的推荐服务
+URL: /recommend/content-based/{userId}
+Method: GET
+权限: 登录用户
+请求参数:
+    userId: Long        // 目标用户ID(路径参数,必填)
+    limit: Integer      // 推荐数量限制(查询参数,可选,默认5)
+响应结果:
+{
+    "code": "200",
+    "msg": "success",
+    "data": [
+        {
+            "id": 3,
+            "categoryId": 2,
+            "title": "育儿嫂服务",
+            "description": "string",
+            "price": 200.00,
+            "status": 1,
+            "createTime": "2024-01-01 00:00:00",
+            "updateTime": "2024-01-01 00:00:00",
+            "category": {
+                "id": 2,
+                "categoryName": "育儿服务"
+                // ... 其他类别信息
+            }
+        }
+        // ... 更多推荐服务
+    ]
+}
+
+错误码说明:
+200: 成功
+401: 未登录
+403: 无权限
+404: 用户/服务不存在
+500: 服务器内部错误
+
+推荐算法说明:
+
+1. 基于用户的推荐 (User-Based)
+- 基于用户属性(年龄、性别、地址等)计算用户相似度
+- 找到最相似的用户群体(默认5个)
+- 推荐相似用户使用过的服务
+
+2. 基于服务的推荐 (Item-Based)
+- 分析服务的类别、价格等属性
+- 计算服务之间的相似度
+- 推荐与当前服务最相似的服务
+
+3. 基于内容的推荐 (Content-Based)
+- 分析用户的历史订单和偏好
+- 匹配用户画像和服务特征
+- 生成个性化推荐结果
+
+注意事项:
+1. 所有推荐接口都支持limit参数来限制返回结果数量
+2. 推荐结果会过滤掉已下架的服务
+3. 用户相关的推荐需要登录权限
+4. 服务相关的推荐对所有用户开放 
